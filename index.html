@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Minou_game_zone</title>
+<style>
+body{font-family:Arial;text-align:center;background:#111;color:#fff}
+#intro{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#game{display:none}
+img{width:300px;height:200px;border-radius:10px;margin:10px}
+button{padding:10px;margin:5px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="intro">
+<h1>Minou_game_zone</h1>
+<img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png">
+<p>هل تستطيع حل الألغاز؟ 😏</p>
+</div>
+
+<div id="game">
+<h2>المرحلة <span id="level">1</span></h2>
+<h3>السكور: <span id="score">0</span></h3>
+
+<p id="question"></p>
+<img id="img">
+
+<div id="answers"></div>
+</div>
+
+<script>
+let level=0;
+let score=0;
+
+let questions = [
+
+{q:"ما الشيء الذي كلما أخذت منه كبر؟", img:"https://cdn-icons-png.flaticon.com/512/565/565547.png",
+answers:["الحفرة","النار","الماء","الهواء"], correct:0},
+
+{q:"يمشي بلا قدمين ويبكي بلا عينين؟", img:"https://cdn-icons-png.flaticon.com/512/414/414927.png",
+answers:["السحاب","النهر","الريح","الشمس"], correct:1},
+
+{q:"شيء له أسنان ولا يعض؟", img:"https://cdn-icons-png.flaticon.com/512/1046/1046857.png",
+answers:["المشط","الكلب","الأسد","الإنسان"], correct:0},
+
+{q:"ما هو الشيء الذي إذا كسرته لا تصدر صوت؟", img:"https://cdn-icons-png.flaticon.com/512/2917/2917995.png",
+answers:["الصمت","الزجاج","الحجر","الحديد"], correct:0},
+
+{q:"له رقبة وليس له رأس؟", img:"https://cdn-icons-png.flaticon.com/512/2331/2331966.png",
+answers:["الزجاجة","الإنسان","الحصان","الكتاب"], correct:0},
+
+{q:"ما هو الشيء الذي يكتب ولا يقرأ؟", img:"https://cdn-icons-png.flaticon.com/512/1042/1042339.png",
+answers:["القلم","الكتاب","الهاتف","الكمبيوتر"], correct:0},
+
+{q:"ما الشيء الذي إذا دخل الماء لا يبتل؟", img:"https://cdn-icons-png.flaticon.com/512/869/869869.png",
+answers:["الظل","القماش","الورق","الشعر"], correct:0},
+
+{q:"شيء كلما زاد نقص؟", img:"https://cdn-icons-png.flaticon.com/512/747/747376.png",
+answers:["العمر","المال","الطعام","النوم"], correct:0},
+
+{q:"ما هو الشيء الذي يسمع بلا أذن؟", img:"https://cdn-icons-png.flaticon.com/512/159/159604.png",
+answers:["الهاتف","الإنسان","القط","العين"], correct:0},
+
+{q:"ما هو الشيء الذي يرى كل شيء وليس له عيون؟", img:"https://cdn-icons-png.flaticon.com/512/159/159607.png",
+answers:["المرآة","الإنسان","القمر","الشمس"], correct:0},
+
+{q:"ما هو الشيء الذي يمشي ويقف وليس له أرجل؟", img:"https://cdn-icons-png.flaticon.com/512/747/747310.png",
+answers:["الساعة","السيارة","الإنسان","القطار"], correct:0},
+
+{q:"شيء تأكل منه ولا يؤكل؟", img:"https://cdn-icons-png.flaticon.com/512/1046/1046784.png",
+answers:["الطبق","الخبز","اللحم","الفاكهة"], correct:0},
+
+{q:"ما هو الشيء الذي ينام ولا يقوم؟", img:"https://cdn-icons-png.flaticon.com/512/2965/2965567.png",
+answers:["النار","الميت","القمر","الشمس"], correct:1},
+
+{q:"له عين واحدة ولا يرى؟", img:"https://cdn-icons-png.flaticon.com/512/1046/1046857.png",
+answers:["الإبرة","الإنسان","الكلب","القط"], correct:0},
+
+{q:"ما هو الشيء الذي إذا أكلته كله تستفيد وإذا أكلت نصفه تموت؟", img:"https://cdn-icons-png.flaticon.com/512/1046/1046784.png",
+answers:["السمسم","السم","الخبز","السكر"], correct:1},
+
+{q:"شيء يوجد في السماء وإذا أضفت له حرف أصبح في الأرض؟", img:"https://cdn-icons-png.flaticon.com/512/869/869869.png",
+answers:["نجم / منجم","قمر","شمس","هواء"], correct:0},
+
+{q:"ما هو الشيء الذي يسبقك أينما ذهبت؟", img:"https://cdn-icons-png.flaticon.com/512/414/414927.png",
+answers:["ظلك","صديقك","سيارتك","الهواء"], correct:0},
+
+{q:"ما هو الشيء الذي له قلب ولا ينبض؟", img:"https://cdn-icons-png.flaticon.com/512/833/833472.png",
+answers:["الخس","الإنسان","الحجر","القلب"], correct:0},
+
+{q:"ما هو الشيء الذي كلما مشى فقد جزءًا منه؟", img:"https://cdn-icons-png.flaticon.com/512/2917/2917995.png",
+answers:["الشمعة","السيارة","الإنسان","القط"], correct:0},
+
+{q:"ما هو الشيء الذي تراه في الليل 3 مرات وفي النهار مرة واحدة؟", img:"https://cdn-icons-png.flaticon.com/512/869/869869.png",
+answers:["حرف اللام","القمر","النجوم","الليل"], correct:0}
+
+];
+
+setTimeout(()=>{
+document.getElementById("intro").style.display="none";
+document.getElementById("game").style.display="block";
+load();
+},5000);
+
+function load(){
+let q=questions[level];
+document.getElementById("level").innerText=level+1;
+document.getElementById("score").innerText=score;
+document.getElementById("question").innerText=q.q;
+document.getElementById("img").src=q.img;
+
+let div=document.getElementById("answers");
+div.innerHTML="";
+
+q.answers.forEach((a,i)=>{
+let b=document.createElement("button");
+b.innerText=a;
+b.onclick=()=>check(i);
+div.appendChild(b);
+});
+}
+
+function check(i){
+if(i===questions[level].correct){
+score+=10;
+alert("صح! 🔥");
+}else{
+alert("غلط 😅");
+}
+level++;
+
+if(level<questions.length){
+load();
+}else{
+alert("انتهت اللعبة! سكورك: "+score);
+}
+}
+</script>
+
+</body>
+</html>
